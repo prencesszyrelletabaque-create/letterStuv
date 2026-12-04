@@ -5,8 +5,6 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 7 Letter Beach</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sunny, bouncy, encouraging; a young beginner's picture book.
    IDEA: a day at Letter Beach where Super Seal, Tall Turtle, Unhappy Umbrella and Violet Van live.
@@ -17,15 +15,15 @@
 --S:#e63946;--T:#22a04a;--U:#1f6feb;--V:#8a3ffc}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(var(--sea2),var(--sea) 340px,var(--sea));color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3,.bal{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:linear-gradient(var(--sea2),var(--sea) 340px,var(--sea));color:var(--ink);font:17px/1.5 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.bal{font-family:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:4px solid #ffd000;outline-offset:3px}
 img{max-width:100%;display:block}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--sea) 88%,transparent);backdrop-filter:blur(6px);color:#fff}
 .top h1{font-size:clamp(20px,3.4vw,30px);flex:1}
-.top h1 span{font-family:"Andika";font-weight:700;letter-spacing:.04em}
-.pill{display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a44;border-radius:99px;padding:6px 14px;font:800 20px "Baloo 2";min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.top h1 span{font-family:"Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:700;letter-spacing:.04em}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a44;border-radius:99px;padding:6px 14px;font:800 20px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .home-b{background:var(--coral);color:#fff}
 .star{width:24px;height:24px}
 main{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 60px}
@@ -42,24 +40,24 @@ main{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 60px}
 .mate{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:20px;transition:transform .2s}
 .mate:hover{transform:translateY(-6px)}
 .mate img{height:clamp(80px,14vw,150px);object-fit:contain;filter:drop-shadow(0 8px 4px rgba(0,0,0,.18))}
-.mate b{font:800 clamp(26px,4vw,44px)/1 "Andika";background:#fff;border-radius:16px;padding:2px 12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.mate small{font:700 14px "Baloo 2";color:#5d3b00;text-align:center}
+.mate b{font:800 clamp(26px,4vw,44px)/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#fff;border-radius:16px;padding:2px 12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.mate small{font:700 14px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#5d3b00;text-align:center}
 .huts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .hut{position:relative;background:var(--card);border-radius:24px;padding:16px 14px 14px;text-align:left;box-shadow:0 7px 0 var(--hc);border:3px solid var(--hc);min-height:150px;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
 .hut:hover{transform:translateY(-4px)}.hut:active{transform:translateY(3px);box-shadow:0 3px 0 var(--hc)}
-.vbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:16px 20px}.vbox select{font:16px Andika;min-height:46px;border-radius:14px;padding:6px 10px;max-width:100%;border:3px solid var(--sea);background:var(--card);color:var(--ink)}
-.hut .n{width:40px;height:40px;border-radius:50%;background:var(--hc);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2"}
+.vbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:16px 20px}.vbox select{font:16px "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:46px;border-radius:14px;padding:6px 10px;max-width:100%;border:3px solid var(--sea);background:var(--card);color:var(--ink)}
+.hut .n{width:40px;height:40px;border-radius:50%;background:var(--hc);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .hut h3{font-size:24px}.hut p{margin:0;color:var(--soft);font-size:15px;line-height:1.3}
 /* letter tabs */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.tab{min-width:72px;min-height:56px;border-radius:18px;font:800 30px/1 "Andika";color:#fff;background:var(--c);opacity:.55;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.tab{min-width:72px;min-height:56px;border-radius:18px;font:800 30px/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;background:var(--c);opacity:.55;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .tab.on{opacity:1;transform:translateY(-3px)}
 .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
 .bigl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.bigl .L{font:700 clamp(84px,14vw,150px)/1 "Andika";color:var(--c)}
+.bigl .L{font:700 clamp(84px,14vw,150px)/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--c)}
 .bigl img{height:clamp(120px,20vw,220px);object-fit:contain}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.b{min-height:48px;padding:8px 18px;border-radius:99px;background:var(--c,var(--coral));color:#fff;font:800 19px "Baloo 2";display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.b{min-height:48px;padding:8px 18px;border-radius:99px;background:var(--c,var(--coral));color:#fff;font:800 19px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .b:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .b.ghost{background:transparent;color:var(--ink);border:3px solid currentColor;box-shadow:none}
 .b svg{width:22px;height:22px;fill:currentColor}
@@ -67,20 +65,20 @@ main{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 60px}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .w{background:light-dark(#fff8e1,#22404f);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid transparent}
 .w img{height:90px;width:100%;object-fit:contain}
-.w span{font:700 22px "Andika"}.w span i{font-style:normal;color:var(--c)}
+.w span{font:700 22px "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}.w span i{font-style:normal;color:var(--c)}
 .w.on{border-color:var(--c);animation:pop .4s}
-.pat{margin-top:16px;padding:14px 18px;border-radius:20px;background:light-dark(#eaf8fd,#123847);font:700 clamp(20px,3vw,28px) "Andika"}
+.pat{margin-top:16px;padding:14px 18px;border-radius:20px;background:light-dark(#eaf8fd,#123847);font:700 clamp(20px,3vw,28px) "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .sents{display:grid;gap:14px}
 .srow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:light-dark(#fff8e1,#22404f);border-radius:24px;padding:12px 16px;border:4px solid transparent}
 .srow.done{border-color:#22a04a}
 .srow>img{width:120px;height:100px;object-fit:contain}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:58px;padding:2px 16px;border-radius:16px;background:var(--card);border:3px solid light-dark(#d7e3ea,#3a5b6c);font:700 clamp(26px,4vw,38px)/1.2 "Andika";box-shadow:0 4px 0 rgba(0,0,0,.1);transition:transform .15s,background .15s}
+.chip{min-height:58px;padding:2px 16px;border-radius:16px;background:var(--card);border:3px solid light-dark(#d7e3ea,#3a5b6c);font:700 clamp(26px,4vw,38px)/1.2 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.1);transition:transform .15s,background .15s}
 .chip.key{color:var(--c);border-color:var(--c)}
 .chip.lit{background:#ffd84a;color:#1d2a44;border-color:#f4a100;transform:translateY(-4px) scale(1.06)}
 .srow .btns{margin:10px 0 0}
-.yt{font:800 22px "Baloo 2";color:#22a04a;min-height:28px;margin:6px 0 0}
-.patbig{font:700 clamp(28px,5vw,46px) "Andika";margin:4px 0 16px}.patbig em{font-style:normal;color:var(--c);border-bottom:4px dashed var(--c);padding:0 8px}
+.yt{font:800 22px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#22a04a;min-height:28px;margin:6px 0 0}
+.patbig{font:700 clamp(28px,5vw,46px) "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;margin:4px 0 16px}.patbig em{font-style:normal;color:var(--c);border-bottom:4px dashed var(--c);padding:0 8px}
 @media(max-width:600px){.srow{grid-template-columns:1fr}.srow>img{margin:0 auto}}
 .pat em{font-style:normal;color:var(--c);border-bottom:3px dashed var(--c);padding:0 6px}
 video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
@@ -98,9 +96,9 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
 /* games */
 .prompt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .prompt h3{font-size:clamp(24px,4vw,38px)}
-.prompt .tgt{font:700 clamp(40px,7vw,64px)/1 "Andika";color:var(--c)}
+.prompt .tgt{font:700 clamp(40px,7vw,64px)/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--c)}
 .sea{position:relative;height:min(62vh,520px);border-radius:26px;overflow:hidden;background:linear-gradient(#7fe3f7,#1aa6cf 70%,#0d7fa8)}
-.bub{position:absolute;bottom:-120px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.55) 10%,rgba(255,255,255,.18) 45%,rgba(255,255,255,.35) 70%,rgba(255,255,255,.75));border:3px solid rgba(255,255,255,.9);font:700 calc(var(--s)*.5)/1 "Andika";color:var(--lc);display:grid;place-items:center;animation:rise var(--d) linear forwards}
+.bub{position:absolute;bottom:-120px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.55) 10%,rgba(255,255,255,.18) 45%,rgba(255,255,255,.35) 70%,rgba(255,255,255,.75));border:3px solid rgba(255,255,255,.9);font:700 calc(var(--s)*.5)/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--lc);display:grid;place-items:center;animation:rise var(--d) linear forwards}
 .bub.popd{animation:burst .35s forwards}.bub.no{animation:rise var(--d) linear forwards,shake .4s}
 @keyframes rise{to{transform:translateY(calc(-1 * (min(62vh,520px) + 180px)))}}
 @keyframes burst{to{transform:scale(1.8);opacity:0}}
@@ -111,19 +109,19 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
 .pic img{height:130px;width:100%;object-fit:contain}
 .pic.ok{border-color:#22a04a;background:light-dark(#e3f9e8,#164a2a);animation:pop .4s}
 .pic.bad{border-color:var(--coral);animation:shake .4s}
-.pic span{font:700 22px "Andika"}
+.pic span{font:700 22px "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .lets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.lb{min-height:84px;border-radius:22px;background:var(--c);color:#fff;font:700 clamp(34px,6vw,52px)/1 "Andika";box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.lb{min-height:84px;border-radius:22px;background:var(--c);color:#fff;font:700 clamp(34px,6vw,52px)/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .lb.bad{animation:shake .4s;opacity:.4}.lb.ok{outline:6px solid #ffd000}
 .detpic{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
 .detpic img{height:clamp(150px,26vw,230px);object-fit:contain}
-.detpic .word{font:700 clamp(34px,6vw,56px) "Andika"}
+.detpic .word{font:700 clamp(34px,6vw,56px) "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 .prog{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.prog i{width:22px;height:22px;border-radius:50%;background:light-dark(#dde7ee,#0e2733)}.prog i.d{background:#ffcc33}
 /* matching */
 .match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:center}
 .match svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .mcol{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
-.ml{min-height:96px;border-radius:22px;background:var(--c);color:#fff;font:700 46px/1 "Andika";box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.ml{min-height:96px;border-radius:22px;background:var(--c);color:#fff;font:700 46px/1 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.2)}
 .mp{min-height:96px;border-radius:22px;background:light-dark(#fff8e1,#22404f);padding:6px;border:4px solid transparent}
 .mp img{height:80px;width:100%;object-fit:contain}
 .ml.sel,.mp.sel{outline:6px solid #ffd000}.ml.done,.mp.done{opacity:.75}
@@ -134,10 +132,10 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
 .cp{border-radius:50%;aspect-ratio:1;border:6px solid var(--c);background:#fff;display:grid;place-items:center;padding:12%;transition:transform .3s}
 .cp img{width:100%;height:100%;object-fit:contain}
 .cp.lit{transform:scale(1.12);box-shadow:0 0 0 8px #ffd000}
-.cp+span{display:block;text-align:center;font:700 22px "Andika";margin-top:6px}
+.cp+span{display:block;text-align:center;font:700 22px "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;margin-top:6px}
 .sight{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
-.sw{min-height:56px;padding:4px 20px;border-radius:16px;background:light-dark(#e2f0ff,#14365a);color:#1f6feb;font:700 28px "Andika";box-shadow:0 4px 0 rgba(31,111,235,.3)}
-.bubble{position:relative;background:light-dark(#f2f4f7,#22404f);border-radius:30px;padding:22px 26px;font:700 clamp(26px,4.4vw,42px)/1.6 "Andika";max-width:820px;margin:10px auto}
+.sw{min-height:56px;padding:4px 20px;border-radius:16px;background:light-dark(#e2f0ff,#14365a);color:#1f6feb;font:700 28px "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-shadow:0 4px 0 rgba(31,111,235,.3)}
+.bubble{position:relative;background:light-dark(#f2f4f7,#22404f);border-radius:30px;padding:22px 26px;font:700 clamp(26px,4.4vw,42px)/1.6 "Andika","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:820px;margin:10px auto}
 .bubble img{display:inline-block;height:1.6em;vertical-align:middle;margin:0 6px}
 .bubble .sw2{color:#1f6feb}
 .bubble+.bubble{margin-left:auto;margin-right:0;max-width:600px;background:light-dark(#fff3d6,#4a3d1b)}
@@ -153,15 +151,15 @@ video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
 .cheer{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;pointer-events:none;animation:cheer 1.7s forwards}
 .cheer svg{position:absolute;width:150px;height:150px;left:-40px;top:50%;margin-top:-75px;z-index:-1;animation:spin 1.7s linear}
 .cheer img{height:110px;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
-.cheer b{font:800 clamp(32px,6.5vw,60px)/1 "Baloo 2";color:#fff;-webkit-text-stroke:2px #e0115f;text-shadow:0 5px 0 #e0115f,0 10px 18px rgba(0,0,0,.25);white-space:nowrap}
+.cheer b{font:800 clamp(32px,6.5vw,60px)/1 "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;-webkit-text-stroke:2px #e0115f;text-shadow:0 5px 0 #e0115f,0 10px 18px rgba(0,0,0,.25);white-space:nowrap}
 @keyframes cheer{0%{opacity:0;transform:translateX(-50%) scale(.3)}15%{opacity:1;transform:translateX(-50%) scale(1.15)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-30px)}}
 @keyframes spin{to{transform:rotate(200deg)}}
 .book{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}
 .stk{aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #ffcc33;box-shadow:0 5px 0 #f08c00;display:grid;place-items:center;padding:14%}
 .stk img{width:100%;height:100%;object-fit:contain}
-.stk.locked{background:light-dark(#e8eef2,#173544);border:4px dashed light-dark(#b8c7d2,#3a5b6c);box-shadow:none;font:800 30px "Baloo 2";color:light-dark(#9aabb8,#5a7a8c)}
+.stk.locked{background:light-dark(#e8eef2,#173544);border:4px dashed light-dark(#b8c7d2,#3a5b6c);box-shadow:none;font:800 30px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:light-dark(#9aabb8,#5a7a8c)}
 .stk.big{width:150px;margin:10px auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#ffcc33;color:#1d2a44;font:800 26px "Baloo 2";padding:8px 26px;border-radius:99px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:pop .4s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#ffcc33;color:#1d2a44;font:800 26px "Baloo 2","Arial Rounded MT Bold","Trebuchet MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:8px 26px;border-radius:99px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:pop .4s}
 @media(max-width:760px){.meet,.trace{grid-template-columns:1fr}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.chants,.cpics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.lets{grid-template-columns:repeat(2,minmax(0,1fr))}.top h1 span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
@@ -379,7 +377,7 @@ VIEWS.trace=()=>{
  paths.forEach((p,i)=>{const len=p.getTotalLength();const pts=[];for(let s=0;s<=40;s++)pts.push(p.getPointAtLength(len*s/40));samples.push(pts);
   const a=p.getPointAtLength(Math.min(len*.32,len-1)),b=p.getPointAtLength(Math.min(len*.32+8,len));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
   svg.append(el('path',{d:'M-9,-9 L6,0 L-9,9',fill:'none',stroke:'#f4a100','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${a.x},${a.y}) rotate(${ang})`}));
-  const s0=pts[0];svg.append(el('circle',{cx:s0.x,cy:s0.y,r:10,fill:i?'#1f6feb':'#22a04a'}));const tx=el('text',{x:s0.x,y:s0.y+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff','font-family':'Baloo 2'});tx.textContent=i+1;svg.append(tx)});
+  const s0=pts[0];svg.append(el('circle',{cx:s0.x,cy:s0.y,r:10,fill:i?'#1f6feb':'#22a04a'}));const tx=el('text',{x:s0.x,y:s0.y+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff','font-family':'Baloo 2, Arial Rounded MT Bold, Trebuchet MS, sans-serif'});tx.textContent=i+1;svg.append(tx)});
  const inkG=el('g',{});svg.append(inkG);
  let user=[],curP=null,pts=[],done=false;
  const loc=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
