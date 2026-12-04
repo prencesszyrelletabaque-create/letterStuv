@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 7 Letter Beach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sunny, bouncy, encouraging; a young beginner's picture book.
+   IDEA: a day at Letter Beach where Super Seal, Tall Turtle, Unhappy Umbrella and Violet Van live.
+   PICTURE: the four OPW characters standing on sand by the sea; each game is a beach hut.
+   COLOUR and TYPE: sea turquoise ground, sand yellow, coral accent; one colour per letter; Baloo 2 + Andika (school letter shapes).
+   LAYOUT: top bar with stars, home = beach scene + hut tiles, each activity full-width card below. */
+:root{color-scheme:light dark;--sea:light-dark(#0aa5c9,#0b4a63);--sea2:light-dark(#7fdcef,#0f6b86);--sand:light-dark(#ffe08a,#5d4a1e);--card:light-dark(#ffffff,#17303f);--ink:light-dark(#1d2a44,#f2f7fb);--soft:light-dark(#5b6b85,#a9c2d3);--coral:#ff5d73;
+--S:#e63946;--T:#22a04a;--U:#1f6feb;--V:#8a3ffc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--sea2),var(--sea) 340px,var(--sea));color:var(--ink);font:17px/1.5 "Andika",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.bal{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #ffd000;outline-offset:3px}
+img{max-width:100%;display:block}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--sea) 88%,transparent);backdrop-filter:blur(6px);color:#fff}
+.top h1{font-size:clamp(20px,3.4vw,30px);flex:1}
+.top h1 span{font-family:"Andika";font-weight:700;letter-spacing:.04em}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;color:#1d2a44;border-radius:99px;padding:6px 14px;font:800 20px "Baloo 2";min-height:44px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.home-b{background:var(--coral);color:#fff}
+.star{width:24px;height:24px}
+main{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 60px}
+.card{background:var(--card);border-radius:28px;padding:clamp(16px,3vw,32px);box-shadow:0 8px 0 rgba(0,40,70,.18);margin-bottom:22px}
+.htitle{font-size:clamp(26px,4.4vw,44px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 16px}
+/* beach scene */
+.beach{position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(#bdf0ff,#e8fbff 55%,#43c7e4 55%,#18a9cf 72%,var(--sand) 72%);min-height:330px;box-shadow:0 8px 0 rgba(0,40,70,.18);margin-bottom:22px}
+.beach .sunb{position:absolute;right:6%;top:18px;width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff6b0,#ffcc33 60%,#ffb703);box-shadow:0 0 0 14px rgba(255,214,70,.35)}
+.beach .msg{position:relative;z-index:2;padding:22px 26px 0;max-width:620px}
+.beach .msg h2{font-size:clamp(28px,5vw,50px);color:#0b3954}
+.beach .msg p{margin:6px 0 0;color:#0b3954;font-size:18px}
+.crew{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 16px 18px;align-items:end}
+.mate{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:20px;transition:transform .2s}
+.mate:hover{transform:translateY(-6px)}
+.mate img{height:clamp(80px,14vw,150px);object-fit:contain;filter:drop-shadow(0 8px 4px rgba(0,0,0,.18))}
+.mate b{font:800 clamp(26px,4vw,44px)/1 "Andika";background:#fff;border-radius:16px;padding:2px 12px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.mate small{font:700 14px "Baloo 2";color:#5d3b00;text-align:center}
+.huts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.hut{position:relative;background:var(--card);border-radius:24px;padding:16px 14px 14px;text-align:left;box-shadow:0 7px 0 var(--hc);border:3px solid var(--hc);min-height:150px;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.hut:hover{transform:translateY(-4px)}.hut:active{transform:translateY(3px);box-shadow:0 3px 0 var(--hc)}
+.vbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:16px 20px}.vbox select{font:16px Andika;min-height:46px;border-radius:14px;padding:6px 10px;max-width:100%;border:3px solid var(--sea);background:var(--card);color:var(--ink)}
+.hut .n{width:40px;height:40px;border-radius:50%;background:var(--hc);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2"}
+.hut h3{font-size:24px}.hut p{margin:0;color:var(--soft);font-size:15px;line-height:1.3}
+/* letter tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab{min-width:72px;min-height:56px;border-radius:18px;font:800 30px/1 "Andika";color:#fff;background:var(--c);opacity:.55;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.tab.on{opacity:1;transform:translateY(-3px)}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.bigl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bigl .L{font:700 clamp(84px,14vw,150px)/1 "Andika";color:var(--c)}
+.bigl img{height:clamp(120px,20vw,220px);object-fit:contain}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.b{min-height:48px;padding:8px 18px;border-radius:99px;background:var(--c,var(--coral));color:#fff;font:800 19px "Baloo 2";display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.b.ghost{background:transparent;color:var(--ink);border:3px solid currentColor;box-shadow:none}
+.b svg{width:22px;height:22px;fill:currentColor}
+.line{font-size:20px;margin:4px 0}.line b{color:var(--c)}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.w{background:light-dark(#fff8e1,#22404f);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid transparent}
+.w img{height:90px;width:100%;object-fit:contain}
+.w span{font:700 22px "Andika"}.w span i{font-style:normal;color:var(--c)}
+.w.on{border-color:var(--c);animation:pop .4s}
+.pat{margin-top:16px;padding:14px 18px;border-radius:20px;background:light-dark(#eaf8fd,#123847);font:700 clamp(20px,3vw,28px) "Andika"}
+.sents{display:grid;gap:14px}
+.srow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:light-dark(#fff8e1,#22404f);border-radius:24px;padding:12px 16px;border:4px solid transparent}
+.srow.done{border-color:#22a04a}
+.srow>img{width:120px;height:100px;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:58px;padding:2px 16px;border-radius:16px;background:var(--card);border:3px solid light-dark(#d7e3ea,#3a5b6c);font:700 clamp(26px,4vw,38px)/1.2 "Andika";box-shadow:0 4px 0 rgba(0,0,0,.1);transition:transform .15s,background .15s}
+.chip.key{color:var(--c);border-color:var(--c)}
+.chip.lit{background:#ffd84a;color:#1d2a44;border-color:#f4a100;transform:translateY(-4px) scale(1.06)}
+.srow .btns{margin:10px 0 0}
+.yt{font:800 22px "Baloo 2";color:#22a04a;min-height:28px;margin:6px 0 0}
+.patbig{font:700 clamp(28px,5vw,46px) "Andika";margin:4px 0 16px}.patbig em{font-style:normal;color:var(--c);border-bottom:4px dashed var(--c);padding:0 8px}
+@media(max-width:600px){.srow{grid-template-columns:1fr}.srow>img{margin:0 auto}}
+.pat em{font-style:normal;color:var(--c);border-bottom:3px dashed var(--c);padding:0 6px}
+video{width:100%;border-radius:18px;background:#000;aspect-ratio:16/9}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.vids h3{font-size:24px;margin:0 0 8px;color:var(--c)}
+/* tracing */
+.trace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.paper{background:#fff;border-radius:24px;border:4px solid var(--c);touch-action:none;width:100%;aspect-ratio:1.15;display:block;user-select:none}
+.crayons{display:flex;gap:10px;margin:10px 0}
+.cray{width:44px;height:44px;border-radius:50%;background:var(--k);border:4px solid #fff;box-shadow:0 0 0 3px var(--k)}
+.cray.on{box-shadow:0 0 0 3px var(--k),0 0 0 7px #ffd000}
+.meter{height:18px;border-radius:99px;background:light-dark(#e6eef3,#0e2733);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcc33,#22a04a);transition:width .3s}
+.hint{font-size:18px;color:var(--soft)}
+/* games */
+.prompt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.prompt h3{font-size:clamp(24px,4vw,38px)}
+.prompt .tgt{font:700 clamp(40px,7vw,64px)/1 "Andika";color:var(--c)}
+.sea{position:relative;height:min(62vh,520px);border-radius:26px;overflow:hidden;background:linear-gradient(#7fe3f7,#1aa6cf 70%,#0d7fa8)}
+.bub{position:absolute;bottom:-120px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.55) 10%,rgba(255,255,255,.18) 45%,rgba(255,255,255,.35) 70%,rgba(255,255,255,.75));border:3px solid rgba(255,255,255,.9);font:700 calc(var(--s)*.5)/1 "Andika";color:var(--lc);display:grid;place-items:center;animation:rise var(--d) linear forwards}
+.bub.popd{animation:burst .35s forwards}.bub.no{animation:rise var(--d) linear forwards,shake .4s}
+@keyframes rise{to{transform:translateY(calc(-1 * (min(62vh,520px) + 180px)))}}
+@keyframes burst{to{transform:scale(1.8);opacity:0}}
+@keyframes shake{25%{margin-left:-10px}75%{margin-left:10px}}
+@keyframes pop{50%{transform:scale(1.08)}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.pic{background:light-dark(#fff8e1,#22404f);border-radius:24px;padding:14px;border:4px solid transparent;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.1)}
+.pic img{height:130px;width:100%;object-fit:contain}
+.pic.ok{border-color:#22a04a;background:light-dark(#e3f9e8,#164a2a);animation:pop .4s}
+.pic.bad{border-color:var(--coral);animation:shake .4s}
+.pic span{font:700 22px "Andika"}
+.lets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.lb{min-height:84px;border-radius:22px;background:var(--c);color:#fff;font:700 clamp(34px,6vw,52px)/1 "Andika";box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.lb.bad{animation:shake .4s;opacity:.4}.lb.ok{outline:6px solid #ffd000}
+.detpic{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap}
+.detpic img{height:clamp(150px,26vw,230px);object-fit:contain}
+.detpic .word{font:700 clamp(34px,6vw,56px) "Andika"}
+.prog{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.prog i{width:22px;height:22px;border-radius:50%;background:light-dark(#dde7ee,#0e2733)}.prog i.d{background:#ffcc33}
+/* matching */
+.match{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:center}
+.match svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcol{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.ml{min-height:96px;border-radius:22px;background:var(--c);color:#fff;font:700 46px/1 "Andika";box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.mp{min-height:96px;border-radius:22px;background:light-dark(#fff8e1,#22404f);padding:6px;border:4px solid transparent}
+.mp img{height:80px;width:100%;object-fit:contain}
+.ml.sel,.mp.sel{outline:6px solid #ffd000}.ml.done,.mp.done{opacity:.75}
+.mp.done{border-color:var(--c)}
+/* chant & story */
+.chants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cpics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cp{border-radius:50%;aspect-ratio:1;border:6px solid var(--c);background:#fff;display:grid;place-items:center;padding:12%;transition:transform .3s}
+.cp img{width:100%;height:100%;object-fit:contain}
+.cp.lit{transform:scale(1.12);box-shadow:0 0 0 8px #ffd000}
+.cp+span{display:block;text-align:center;font:700 22px "Andika";margin-top:6px}
+.sight{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.sw{min-height:56px;padding:4px 20px;border-radius:16px;background:light-dark(#e2f0ff,#14365a);color:#1f6feb;font:700 28px "Andika";box-shadow:0 4px 0 rgba(31,111,235,.3)}
+.bubble{position:relative;background:light-dark(#f2f4f7,#22404f);border-radius:30px;padding:22px 26px;font:700 clamp(26px,4.4vw,42px)/1.6 "Andika";max-width:820px;margin:10px auto}
+.bubble img{display:inline-block;height:1.6em;vertical-align:middle;margin:0 6px}
+.bubble .sw2{color:#1f6feb}
+.bubble+.bubble{margin-left:auto;margin-right:0;max-width:600px;background:light-dark(#fff3d6,#4a3d1b)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+/* celebration */
+.party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,50,80,.45);animation:fade .2s}
+.party .pc{background:#fff;color:#1d2a44;border-radius:32px;padding:26px 34px;text-align:center;max-width:90vw;animation:pop .5s}
+.party img{height:160px;margin:0 auto;object-fit:contain}
+.party h2{font-size:48px;color:var(--coral)}
+.conf{position:fixed;top:-20px;width:12px;height:18px;z-index:60;border-radius:3px;animation:fall var(--t) linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+@keyframes fade{from{opacity:0}}
+.cheer{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;pointer-events:none;animation:cheer 1.7s forwards}
+.cheer svg{position:absolute;width:150px;height:150px;left:-40px;top:50%;margin-top:-75px;z-index:-1;animation:spin 1.7s linear}
+.cheer img{height:110px;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+.cheer b{font:800 clamp(32px,6.5vw,60px)/1 "Baloo 2";color:#fff;-webkit-text-stroke:2px #e0115f;text-shadow:0 5px 0 #e0115f,0 10px 18px rgba(0,0,0,.25);white-space:nowrap}
+@keyframes cheer{0%{opacity:0;transform:translateX(-50%) scale(.3)}15%{opacity:1;transform:translateX(-50%) scale(1.15)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+@keyframes spin{to{transform:rotate(200deg)}}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}
+.stk{aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid #ffcc33;box-shadow:0 5px 0 #f08c00;display:grid;place-items:center;padding:14%}
+.stk img{width:100%;height:100%;object-fit:contain}
+.stk.locked{background:light-dark(#e8eef2,#173544);border:4px dashed light-dark(#b8c7d2,#3a5b6c);box-shadow:none;font:800 30px "Baloo 2";color:light-dark(#9aabb8,#5a7a8c)}
+.stk.big{width:150px;margin:10px auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#ffcc33;color:#1d2a44;font:800 26px "Baloo 2";padding:8px 26px;border-radius:99px;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:pop .4s}
+@media(max-width:760px){.meet,.trace{grid-template-columns:1fr}.words{grid-template-columns:repeat(2,minmax(0,1fr))}.chants,.cpics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.lets{grid-template-columns:repeat(2,minmax(0,1fr))}.top h1 span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="bal">Letter Beach <span>· Ss Tt Uu Vv</span></h1>
+  <div class="pill" aria-label="Stars"><svg class="star" viewBox="0 0 24 24"><path fill="#ffb703" stroke="#e08a00" stroke-width="1.5" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg><span id="stars">0</span></div>
+  <button class="pill home-b" id="homeBtn" aria-label="Home">Home</button>
+</header>
+<main id="app"><p>Loading Letter Beach…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const EXT={teacher:'jpg',vet:'jpg',cat:'jpg',up:'svg'};
+const img=w=>`media/i/${w}.${EXT[w]||'png'}`;
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+const L={
+ S:{lo:'s',c:'var(--S)',ch:'c_seal',name:'Super Seal',hi:'Hi, I am a super seal.',words:['seal','sun','soap','socks'],pat:['I see the','.'],k:'s'},
+ T:{lo:'t',c:'var(--T)',ch:'c_turtle',name:'Tall Turtle',hi:'Hello, I am a tall turtle.',words:['turtle','tent','tiger','teacher'],pat:['That is my','.'],k:'t'},
+ U:{lo:'u',c:'var(--U)',ch:'c_umbrella',name:'Unhappy Umbrella',hi:'Hi, I am an unhappy umbrella.',words:['umbrella','up','uncle','umpire'],pat:['This is an','.'],k:'u'},
+ V:{lo:'v',c:'var(--V)',ch:'c_van',name:'Violet Van',hi:'Hello, I am a violet van.',words:['van','vet','vest','violin'],pat:['Is this your','?'],k:'v'}};
+const KEYS=['S','T','U','V'];
+const ALLW=KEYS.flatMap(k=>L[k].words.map(w=>({w,k})));
+const OTHER=['pineapple','iguana','kangaroo','olive','gift','money','hotdog','lemon','leaf','plane','bed','envelope','girl','cat','juice'];
+const ONAME={hotdog:'hot dog'};
+const LC={violin:'lc1',seal:'lc2',umbrella:'lc3',tiger:'lc4'};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const fw=w=>`<i>${w[0]}</i>${w.slice(1)}`;
+
+/* ---------- sound ---------- */
+const player=new Audio();let ac;
+function play(name){stopAll();player.src=`media/a/${name}.mp3`;return player.play().catch(()=>{})}
+const tts=new Audio();let TTS=new Set();
+const slug=t=>t.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+fetch('media/tts/list.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a))TTS=new Set(a.map(String))}).catch(()=>{});
+function stopAll(){try{player.pause()}catch(e){}try{tts.pause();tts.onended=null}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+let voice=null,saved='';try{saved=localStorage.getItem('u7voice')||''}catch(e){}
+const FEM=/female|woman|libby|sonia|maisie|hollie|abbi|bella|olivia|hazel|susan|serena|kate|stephanie|martha|fiona|flo\b|sandy|shelley|grandma|amy|emma|ellie|nicola|lily|sienna|elsie/i;
+const MALE=/(^|[^e])male|daniel|arthur|george|ryan|thomas|oliver|alfie|elliot|ethan|noah|rishi|brian|eddy|reed|rocko|grandpa|harry|jamie|malcolm|lewis|man\b/i;
+const isGB=v=>/en[-_]GB/i.test(v.lang)||/united kingdom|\bUK\b|british/i.test(v.name);
+const gender=v=>FEM.test(v.name)?'woman':MALE.test(v.name)?'man':'?';
+function allVoices(){try{return speechSynthesis.getVoices()}catch(e){return[]}}
+function gbWomen(){return allVoices().filter(v=>isGB(v)&&gender(v)==='woman').sort((a,b)=>(/natural|online|neural|enhanced|premium/i.test(b.name)-/natural|online|neural|enhanced|premium/i.test(a.name)))}
+const gbOther=()=>allVoices().filter(v=>isGB(v)&&gender(v)==='?');
+function pickVoice(){const w=gbWomen();voice=w.concat(gbOther()).find(v=>v.name===saved)||w[0]||null;fillVoices()}
+function fillVoices(){const sel=document.getElementById('vsel'),note=document.getElementById('vnote');if(!sel)return;const w=gbWomen();
+ const o=gbOther();sel.innerHTML=(w.length||o.length)?w.concat(o).map(v=>`<option value="${v.name.replace(/[<>&"]/g,'')}" ${voice&&v.name===voice.name?'selected':''}>${v.name.replace(/[<>&]/g,'')}${gender(v)==='?'?' (please check it is a woman)':''}</option>`).join(''):'<option>No British woman voice found</option>';
+ if(note)note.innerHTML=w.length?'':'This device has no British woman voice, so for now the game uses another English woman’s voice (or the PowerPoint recordings for picture words). Open this page in <b>Google Chrome</b> (it has “Google UK English Female”) or <b>Microsoft Edge</b> (it has “Libby” and “Sonia”). On a Mac you can also add “Kate” or “Serena”: System Settings › Accessibility › Spoken Content › System voice › Manage voices › English (UK).'}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const VOCAB=new Set(['seal','sun','soap','socks','turtle','tent','tiger','teacher','umbrella','up','uncle','umpire','van','vest','vet','violin']);
+function anyWoman(){return allVoices().filter(v=>/^en/i.test(v.lang)&&(gender(v)==='woman'||/samantha|karen|moira|tessa|victoria|allison|ava|zira|jenny|aria|catherine|joanna|salli|kendra/i.test(v.name)))}
+function playFile(src,done){stopAll();let f=0;const once=()=>{if(!f){f=1;tts.onended=null;done&&done()}};tts.src=src;tts.onended=()=>setTimeout(once,120);tts.onerror=once;const pr=tts.play();if(pr&&pr.catch)pr.catch(once);return tts}
+function say(t,done){const k=slug(t);
+ if(TTS.has(k))return playFile(`media/tts/${k}.mp3`,done);
+ if(VOCAB.has(k))return playFile(`media/a/w_${k}.mp3`,done);
+ try{speechSynthesis.cancel();const v=voice||anyWoman()[0];if(!v){done&&setTimeout(done,300);return}const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang||'en-GB';u.rate=t.trim().split(/\s+/).length===1?.75:.82;u.pitch=1;if(done){let f=0;const once=()=>{if(!f){f=1;done()}};u.onend=once;setTimeout(once,600+t.length*90)}speechSynthesis.speak(u)}catch(e){done&&done()}}
+function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[660,880,1320]:[220,170]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(ok?.25:.08,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.25);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+
+/* ---------- stars & rewards ---------- */
+let stars=0;try{stars=+localStorage.getItem('u7stars')||0}catch(e){}
+const starEl=$('#stars');starEl.textContent=stars;
+const PRAISE=["Good job!", "Great job!", "Well done!", "Super!", "Brilliant!", "Fantastic!", "Excellent!", "Amazing!", "You did it!", "Awesome!", "Wonderful!", "Perfect!", "Fabulous!", "Lovely work!", "Marvellous!", "Splendid!", "Terrific!", "Smashing!", "Top marks!", "Spot on!", "Super star!", "Clever you!", "Nice work!", "You are a star!", "Keep it up!", "Way to go!", "High five!", "Hooray!", "You got it!", "That's right!", "Fantastic listening!", "Good reading!", "Great thinking!", "I am so proud of you!"];
+let pBag=[],pLast='';const nextPraise=()=>{if(!pBag.length){pBag=sh(PRAISE);if(pBag[0]===pLast)pBag.push(pBag.shift())}return pLast=pBag.shift()};
+const STK=['seal','sun','soap','socks','turtle','tent','tiger','teacher','umbrella','up','uncle','umpire','van','vest','vet','violin'],PER=3;
+const CCOL=['#e0115f','#1f6feb','#22a04a','#8a3ffc','#f08c00','#0b7a75'];
+const SHAPES=['M50 3l13 28 30 3-23 20 7 30-27-16-27 16 7-30L7 34l30-3z','M50 88C20 66 4 50 4 32 4 16 16 6 29 6c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 26 0 18-16 34-46 56z','M50 2l9 20 21-9-6 22 22 5-18 14 14 17-22 0 2 22-17-14-17 14 2-22-22 0 14-17L5 40l22-5-6-22 21 9z'];
+function afterAudio(cb,gap=650){let f=0;const go=()=>{if(!f){f=1;setTimeout(cb,gap)}};
+ const busy=!player.paused&&!player.ended&&player.src;
+ if(busy){player.addEventListener('ended',go,{once:true});player.addEventListener('pause',go,{once:true});const rem=isFinite(player.duration)?player.duration-player.currentTime:3;setTimeout(go,rem*1000+400)}
+ else setTimeout(go,200)}
+function cheer(done){afterAudio(()=>{const t=nextPraise(),k=pick(KEYS),col=pick(CCOL),sh_=pick(SHAPES);document.querySelectorAll('.cheer').forEach(x=>x.remove());
+ const d=document.createElement('div');d.className='cheer';d.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${sh_}" fill="#ffcc33" stroke="#f08c00" stroke-width="3" stroke-linejoin="round"/></svg><img src="${img(L[k].ch)}" alt=""><b style="-webkit-text-stroke-color:${col};text-shadow:0 5px 0 ${col},0 10px 18px rgba(0,0,0,.25)">${t}</b>`;
+ document.body.append(d);confetti(26);setTimeout(()=>d.remove(),2200);
+ say(t,()=>setTimeout(()=>done&&done(),800))})}
+function newSticker(i,done){const fin=()=>done&&done();if(document.querySelector('.party')){fin();return}const w=STK[i];const p=document.createElement('div');p.className='party';
+ p.innerHTML=`<div class="pc"><p class="bal" style="font-size:22px;margin:0;color:#8a3ffc">New sticker!</p><div class="stk big"><img src="${img(w)}" alt="${w}"></div><h2 class="bal">${w}</h2><p style="font-size:19px">Look in your sticker book on the home page.</p><div class="btns" style="justify-content:center"><button class="b" data-ok>Yay!</button></div></div>`;
+ document.body.append(p);confetti(80);tone(true);setTimeout(()=>say('New sticker!',()=>setTimeout(()=>play('w_'+w),400)),500);p.onclick=e=>{if(e.target.closest('[data-ok]')||e.target===p){p.remove();stopAll();setTimeout(fin,400)}}}
+function addStar(n=1,quiet,done){const before=Math.floor(stars/PER);stars+=n;starEl.textContent=stars;try{localStorage.setItem('u7stars',stars)}catch(e){}starEl.parentNode.animate([{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:450});
+ const after=Math.floor(stars/PER),got=after>before&&before<STK.length;const next=()=>{if(got)newSticker(Math.min(after,STK.length)-1,done);else done&&done()};
+ if(quiet)next();else cheer(next)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1100)}
+function confetti(n=60){const cols=['#e63946','#22a04a','#1f6feb','#8a3ffc','#ffcc33','#ff5d73'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);c.style.setProperty('--t',(1.6+Math.random()*1.6)+'s');c.style.setProperty('--x',(Math.random()*200-100)+'px');c.style.animationDelay=Math.random()*.4+'s';document.body.append(c);setTimeout(()=>c.remove(),3800)}}
+function party(title,msg,k){confetti(90);tone(true);const p=document.createElement('div');p.className='party';p.innerHTML=`<div class="pc"><img src="${img(L[k||pick(KEYS)].ch)}" alt=""><h2 class="bal">${title}</h2><p style="font-size:20px">${msg}</p><div class="btns" style="justify-content:center"><button class="b" data-again>Play again</button><button class="b ghost" data-home>Home</button></div></div>`;document.body.append(p);say(title+' '+msg);
+ p.onclick=e=>{if(e.target.closest('[data-home]')){p.remove();go('home')}else if(e.target.closest('[data-again]')||e.target===p){p.remove();go(cur)}}}
+
+/* ---------- router ---------- */
+let cur='home',cleanup=null;
+const VIEWS={};
+function go(v,arg){stopAll();if(cleanup){cleanup();cleanup=null}cur=v;app.innerHTML='';VIEWS[v](arg);scrollTo({top:0,behavior:'smooth'})}
+$('#homeBtn').onclick=()=>go('home');
+const back=t=>`<div class="prompt" style="justify-content:space-between"><h2 class="htitle">${t}</h2></div>`;
+
+/* ---------- HOME ---------- */
+const HUTS=[['meet','Meet the letters','Listen and repeat: letters, sounds and words.','#ff5d73'],['sentences','Sentence time','Tap each word, listen, then read the sentence.','#c2185b'],['videos','Letter videos','Watch the Ss, Tt, Uu and Vv videos.','#f4a100'],['trace','Trace it','Follow the dots and arrows to write.','#22a04a'],['bubbles','Bubble pop','Pop the bubbles with the right letter.','#1aa6cf'],['hunt','Sound hunt','Which picture begins with the sound?','#8a3ffc'],['detective','Letter detective','Listen, look and pick the first letter.','#e63946'],['match','Match it','Join each letter to its picture.','#1f6feb'],['chant','Chant time','Listen, chant and point.','#d9480f'],['story','Story time','Sight words and a little story.','#0b7a75']];
+VIEWS.home=()=>{
+ app.innerHTML=`<section class="beach"><div class="sunb"></div><div class="msg"><h2 class="bal">Today we meet four new friends!</h2><p>Tap a friend to hear hello. Then pick a game below.</p></div>
+ <div class="crew">${KEYS.map(k=>`<button class="mate" data-k="${k}"><img src="${img(L[k].ch)}" alt="${L[k].name}"><b style="color:${L[k].c}">${k}${L[k].lo}</b><small>${L[k].name}</small></button>`).join('')}</div></section>
+ <div class="huts">${HUTS.map(([v,t,p,c],i)=>`<button class="hut" style="--hc:${c}" data-v="${v}"><span class="n">${i+1}</span><h3 class="bal">${t}</h3><p>${p}</p></button>`).join('')}</div>
+ <div class="card" style="margin-top:22px"><h2 class="bal" style="font-size:30px">My sticker book</h2>
+ <p class="sub" style="margin:4px 0 14px">${Math.min(STK.length,Math.floor(stars/PER))} of ${STK.length} stickers · ${Math.floor(stars/PER)>=STK.length?'You collected them all! Super star!':`${PER-stars%PER} more ${PER-stars%PER===1?'star':'stars'} for the next sticker`}</p>
+ <div class="book">${STK.map((w,i)=>i<Math.floor(stars/PER)?`<button class="stk" data-stk="${w}"><img src="${img(w)}" alt="${w}"></button>`:`<div class="stk locked"><span>?</span></div>`).join('')}</div></div>`;
+ app.onclick=e=>{const m=e.target.closest('.mate');if(m){const k=m.dataset.k;m.animate([{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'none'}],{duration:500});say(L[k].hi)}
+  const h=e.target.closest('.hut');if(h)go(h.dataset.v);const st=e.target.closest('[data-stk]');if(st){st.animate([{transform:'rotate(-10deg) scale(1.1)'},{transform:'none'}],{duration:400});play('w_'+st.dataset.stk)}};
+};
+
+/* ---------- MEET ---------- */
+let meetK='S';
+VIEWS.meet=k=>{if(k)meetK=k;
+ const draw=()=>{const d=L[meetK];
+ app.innerHTML=`<div class="card" style="--c:${d.c}">${back('Meet the letters')}
+ <div class="tabs">${KEYS.map(k=>`<button class="tab ${k===meetK?'on':''}" style="--c:${L[k].c}" data-tab="${k}">${k}${L[k].lo}</button>`).join('')}</div>
+ <div class="meet"><div><div class="bigl"><span class="L">${meetK}${d.lo}</span><img src="${img(d.ch)}" alt="${d.name}"></div></div>
+ <div><p class="line">${d.hi}</p><p class="line">This is the <b>“${d.lo}”</b> sound. This is the letter <b>“${d.lo}”</b>.</p>
+ <div class="btns"><button class="b" data-a="${d.k}_intro">${SPK} Listen and repeat</button><button class="b" data-a="${d.k}_sound">${SPK} What’s the sound?</button></div>
+ <p class="hint">Tap a picture. Listen, point and repeat.</p></div></div>
+ <div class="words" style="margin-top:12px">${d.words.map(w=>`<button class="w" data-w="${w}"><img src="${img(w)}" alt="${w}"><span>${fw(w)}</span></button>`).join('')}</div>
+ <div class="pat" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between"><span>Sentence pattern: ${d.pat[0]} <em>______</em>${d.pat[1]}</span><button class="b" data-sent="${meetK}">${PLAY} Sentence time</button></div>
+ <h3 class="bal" style="font-size:26px;margin:22px 0 10px">Watch the ${meetK}${d.lo} video</h3>
+ <video controls preload="metadata" playsinline src="media/video_${meetK}${d.lo}.mp4"></video>
+ <div class="pager"><span></span><button class="b" data-tab="${KEYS[(KEYS.indexOf(meetK)+1)%4]}">Next letter ${PLAY}</button></div></div>`;
+ app.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){meetK=t.dataset.tab;stopAll();draw();return}
+  const a=e.target.closest('[data-a]');if(a){play(a.dataset.a);return}
+  const w=e.target.closest('.w');if(w){app.querySelectorAll('.w').forEach(x=>x.classList.toggle('on',x===w));play(w.dataset.w);return}
+  const st=e.target.closest('[data-sent]');if(st)go('sentences',st.dataset.sent)};
+ };draw();
+};
+
+/* ---------- SENTENCES ---------- */
+const sentFor=(K,w)=>K==='U'&&w==='up'?['Look','up!']:(L[K].pat[0]+' '+w+L[K].pat[1]).split(' ');
+let sentK='S';
+VIEWS.sentences=k=>{if(k)sentK=k;let timers=[];
+ const clear=()=>{timers.forEach(clearTimeout);timers=[];app.querySelectorAll('.chip.lit').forEach(c=>c.classList.remove('lit'))};
+ const draw=()=>{const d=L[sentK];
+  app.innerHTML=`<div class="card" style="--c:${d.c}">${back('Sentence time')}
+  <div class="tabs">${KEYS.map(x=>`<button class="tab ${x===sentK?'on':''}" style="--c:${L[x].c}" data-tab="${x}">${x}${L[x].lo}</button>`).join('')}</div>
+  <p class="hint" style="margin:0">Sentence pattern</p><p class="patbig">${d.pat[0]} <em>______</em>${d.pat[1]}</p>
+  <p class="sub" style="font-size:19px">1. Tap each word to hear it. 2. Press <b>Listen</b> to hear the whole sentence. 3. Press <b>Repeat after me</b>, then read it yourself!</p>
+  <div class="sents">${d.words.map((w,i)=>{const ws=sentFor(sentK,w);return `<div class="srow" data-r="${i}"><img src="${img(w)}" alt="${w}"><div>
+   <div class="chips">${ws.map((x,j)=>`<button class="chip ${x.replace(/[.?!]/g,'')===w?'key':''}" data-r="${i}" data-j="${j}">${x}</button>`).join('')}</div>
+   <div class="btns"><button class="b" data-listen="${i}">${SPK} Listen</button><button class="b" data-rep="${i}" style="--c:var(--T)">${PLAY} Repeat after me</button></div><p class="yt" id="yt${i}"></p></div></div>`}).join('')}</div>
+  <div class="pager"><span></span><button class="b" data-tab="${KEYS[(KEYS.indexOf(sentK)+1)%4]}">Next letter ${PLAY}</button></div></div>`;};
+ const chipsOf=i=>[...app.querySelectorAll(`.chip[data-r="${i}"]`)];
+ const word=c=>c.textContent.replace(/[.?!]/g,'');
+ function whole(i,done){clear();const cs=chipsOf(i),text=cs.map(c=>c.textContent).join(' ');
+  const lite=j=>{cs.forEach((c,x)=>c.classList.toggle('lit',x===j))};
+  const weights=cs.map(c=>word(c).length+2),W=weights.reduce((a,b)=>a+b,0);
+  const timed=total=>{let t=0;cs.forEach((c,j)=>{timers.push(setTimeout(()=>lite(j),t));t+=total*weights[j]/W})};
+  let fin=false;const end=()=>{if(fin)return;fin=true;clear();done&&done()};
+  const k=slug(text);
+  if(TTS.has(k)){const a=playFile(`media/tts/${k}.mp3`,end);const go=()=>timed(Math.max(600,(a.duration||1.8)*1000-250));if(a.readyState>=1)go();else a.onloadedmetadata=go;return}
+  stopAll();const v=voice||anyWoman()[0];
+  if(!v){let t=0;cs.forEach((c,j)=>{timers.push(setTimeout(()=>{lite(j);if(VOCAB.has(word(c).toLowerCase()))play('w_'+word(c).toLowerCase())},t));t+=700});timers.push(setTimeout(end,t+900));return}
+  const starts=[];let pos=0;cs.forEach(c=>{starts.push(pos);pos+=c.textContent.length+1});let gotB=false;
+  const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang||'en-GB';u.rate=.8;u.pitch=1;
+  u.onboundary=e=>{if(e.name&&e.name!=='word')return;if(!gotB){gotB=true;timers.forEach(clearTimeout);timers=[]}let j=0;starts.forEach((s0,x)=>{if(e.charIndex>=s0)j=x});lite(j)};
+  u.onstart=()=>{if(!gotB)timed(text.length*85)};
+  u.onend=()=>setTimeout(end,150);timers.push(setTimeout(end,1500+text.length*120));
+  speechSynthesis.speak(u)}
+ function stepWords(i,j,done){const cs=chipsOf(i);if(j>=cs.length){done&&done();return}clear();cs[j].classList.add('lit');say(word(cs[j]),()=>timers.push(setTimeout(()=>stepWords(i,j+1,done),450)))}
+ app.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){sentK=t.dataset.tab;clear();stopAll();draw();return}
+  const c=e.target.closest('.chip');if(c){clear();c.classList.add('lit');say(word(c),()=>c.classList.remove('lit'));return}
+  const l=e.target.closest('[data-listen]');if(l){whole(+l.dataset.listen);return}
+  const r=e.target.closest('[data-rep]');if(r){const i=+r.dataset.rep,yt=$('#yt'+i);yt.textContent='Listen to each word…';
+   stepWords(i,0,()=>{yt.textContent='Now the whole sentence…';timers.push(setTimeout(()=>whole(i,()=>{yt.textContent='Your turn! Read the sentence out loud.';chipsOf(i).forEach(x=>x.classList.add('lit'));
+    say('Your turn!');timers.push(setTimeout(()=>{clear();yt.textContent='Well done! +1 star';const row=app.querySelector(`.srow[data-r="${i}"]`);if(!row.classList.contains('done')){row.classList.add('done');addStar();tone(true)}},4500))}),500))});}};
+ draw();cleanup=clear;
+};
+
+/* ---------- VIDEOS ---------- */
+VIEWS.videos=()=>{app.innerHTML=`<div class="card">${back('Letter videos')}<p class="sub">Watch, listen and say the sounds with the video.</p>
+ <div class="vids">${KEYS.map(k=>`<div style="--c:${L[k].c}"><h3 class="bal">${k}${L[k].lo} · ${L[k].name}</h3><video controls preload="metadata" playsinline src="media/video_${k}${L[k].lo}.mp4"></video></div>`).join('')}</div></div>`;
+ app.onclick=null;
+ app.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>{app.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})}));
+};
+
+/* ---------- TRACE ---------- */
+const STROKES={
+ S:['M150,48 C140,20 60,14 56,54 C52,94 150,90 150,136 C150,188 58,192 46,152'],
+ s:['M136,114 C126,94 74,94 74,120 C74,142 136,136 136,160 C136,188 78,190 66,166'],
+ T:['M100,20 L100,180','M46,20 L154,20'],
+ t:['M96,40 L96,164 C96,182 114,184 128,172','M68,100 L126,100'],
+ U:['M52,20 L52,128 C52,196 148,196 148,128 L148,20'],
+ u:['M62,100 L62,146 C62,192 132,190 132,140','M132,100 L132,180'],
+ V:['M46,20 L100,180 L154,20'],
+ v:['M60,100 L100,180 L140,100']};
+const TL=['S','s','T','t','U','u','V','v'];
+let trI=0,ink='#e63946';
+VIEWS.trace=()=>{
+ const ch=TL[trI],K=ch.toUpperCase(),d=L[K];
+ app.innerHTML=`<div class="card" style="--c:${d.c}">${back('Trace it')}
+ <div class="tabs">${TL.map((x,i)=>`<button class="tab ${i===trI?'on':''}" style="--c:${L[x.toUpperCase()].c};min-width:58px" data-i="${i}">${x}</button>`).join('')}</div>
+ <div class="trace"><svg class="paper" id="pap" viewBox="-15 0 230 200"></svg>
+ <div><div class="bigl"><span class="L" style="font-size:96px">${ch}</span><img src="${img(d.words[0])}" alt="" style="height:110px"></div>
+ <p class="hint">Start at the green dot <b style="color:#22a04a">1</b>. Follow the arrow. Then do stroke <b>2</b>.</p>
+ <div class="btns"><button class="b" id="show">${PLAY} Show me</button><button class="b ghost" id="clr">Clear</button><button class="b" id="snd">${SPK} Sound</button></div>
+ <div class="crayons">${['#e63946','#1f6feb','#22a04a','#8a3ffc','#f4a100'].map(k=>`<button class="cray ${k===ink?'on':''}" style="--k:${k}" data-k="${k}" aria-label="crayon"></button>`).join('')}</div>
+ <p class="hint" style="margin:0">How well did you trace?</p><div class="meter"><i id="met"></i></div><p id="res" class="bal" style="font-size:26px;min-height:32px"></p></div></div></div>`;
+ const svg=$('#pap'),NS='http://www.w3.org/2000/svg';
+ const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+ // four-line paper
+ svg.append(el('rect',{x:-15,y:0,width:230,height:200,fill:'#fff'}));
+ [[20,'#7aa7ff',''],[100,'#9db3c8','6 6'],[180,'#ff5d73','']].forEach(([y,c,da])=>svg.append(el('line',{x1:-15,x2:215,y1:y,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':da})));
+ const paths=STROKES[ch].map(dd=>{const g=el('path',{d:dd,fill:'none',stroke:'#e9eef3','stroke-width':24,'stroke-linecap':'round','stroke-linejoin':'round'});svg.append(g);return g});
+ STROKES[ch].forEach(dd=>svg.append(el('path',{d:dd,fill:'none',stroke:'#9aa8b8','stroke-width':3,'stroke-dasharray':'2 8','stroke-linecap':'round'})));
+ const samples=[];
+ paths.forEach((p,i)=>{const len=p.getTotalLength();const pts=[];for(let s=0;s<=40;s++)pts.push(p.getPointAtLength(len*s/40));samples.push(pts);
+  const a=p.getPointAtLength(Math.min(len*.32,len-1)),b=p.getPointAtLength(Math.min(len*.32+8,len));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+  svg.append(el('path',{d:'M-9,-9 L6,0 L-9,9',fill:'none',stroke:'#f4a100','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${a.x},${a.y}) rotate(${ang})`}));
+  const s0=pts[0];svg.append(el('circle',{cx:s0.x,cy:s0.y,r:10,fill:i?'#1f6feb':'#22a04a'}));const tx=el('text',{x:s0.x,y:s0.y+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff','font-family':'Baloo 2'});tx.textContent=i+1;svg.append(tx)});
+ const inkG=el('g',{});svg.append(inkG);
+ let user=[],curP=null,pts=[],done=false;
+ const loc=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ svg.onpointerdown=e=>{e.preventDefault();svg.setPointerCapture(e.pointerId);const p=loc(e);pts=[[p.x,p.y]];curP=el('path',{fill:'none',stroke:ink,'stroke-width':11,'stroke-linecap':'round','stroke-linejoin':'round',d:`M${p.x},${p.y}`});inkG.append(curP)};
+ svg.onpointermove=e=>{if(!curP)return;const p=loc(e);pts.push([p.x,p.y]);curP.setAttribute('d','M'+pts.map(q=>q.join(',')).join(' L'))};
+ svg.onpointerup=svg.onpointercancel=()=>{if(!curP)return;user.push(...pts);curP=null;score()};
+ function score(){let hit=0,tot=0;samples.forEach(ss=>ss.forEach(s=>{tot++;if(user.some(([x,y])=>(x-s.x)**2+(y-s.y)**2<15*15))hit++}));
+  const all=samples.flat();const near=user.filter(([x,y])=>all.some(s=>(x-s.x)**2+(y-s.y)**2<24*24)).length/Math.max(1,user.length);
+  const sc=Math.round(100*hit/tot*Math.min(1,near/.8));$('#met').style.width=sc+'%';
+  if(sc>=82&&!done){done=true;$('#res').textContent='Well done! +1 star';tone(true);setTimeout(()=>play('ph1_'+L[K].k),300);setTimeout(()=>addStar(1,false,()=>{if(cur==='trace'&&ch===TL[trI]){if(trI<7){trI++;go('trace')}else{trI=0;party('Super writer!','You traced all the letters!','T')}}}),400)}
+  else if(!done&&user.length&&hit/tot>.95&&near<.8){$('#res').textContent='Stay on the grey path!'}}
+ let anim=0;
+ $('#show').onclick=()=>{cancelAnimationFrame(anim);inkG.innerHTML='';user=[];done=false;$('#met').style.width=0;$('#res').textContent='';say(`Watch me write ${ch===K?'big':'small'} ${ch}.`);
+  const dot=el('circle',{r:9,fill:'#ffcc33',stroke:'#e08a00','stroke-width':3});svg.append(dot);let si=0,t0=performance.now();const trail=[];
+  const step=now=>{const p=paths[si],len=p.getTotalLength(),dur=len*9,f=Math.min(1,(now-t0)/dur),q=p.getPointAtLength(len*f);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);
+   if(!trail[si]){trail[si]=el('path',{fill:'none',stroke:'#ffcc33','stroke-width':9,'stroke-linecap':'round',opacity:.8});inkG.append(trail[si]);trail[si].pts=[]}trail[si].pts.push(q.x+','+q.y);trail[si].setAttribute('d','M'+trail[si].pts.join(' L'));
+   if(f<1)anim=requestAnimationFrame(step);else if(++si<paths.length){t0=now+300;anim=requestAnimationFrame(n=>step(Math.max(n,t0)))}else setTimeout(()=>{dot.remove();inkG.innerHTML=''},700)};anim=requestAnimationFrame(step)};
+ $('#clr').onclick=()=>{inkG.innerHTML='';user=[];done=false;$('#met').style.width=0;$('#res').textContent=''};
+ $('#snd').onclick=()=>play(L[K].k+'_sound');
+ app.onclick=e=>{const t=e.target.closest('[data-i]');if(t){trI=+t.dataset.i;go('trace');return}const c=e.target.closest('.cray');if(c){ink=c.dataset.k;app.querySelectorAll('.cray').forEach(x=>x.classList.toggle('on',x===c))}};
+ cleanup=()=>cancelAnimationFrame(anim);
+};
+
+/* ---------- BUBBLES ---------- */
+VIEWS.bubbles=()=>{
+ const rounds=KEYS.flatMap(k=>[{k,pic:false},{k,pic:true}]);let r=0,got=0,need=4,timer,busy=false;
+ app.innerHTML=`<div class="card">${back('Bubble pop')}<div class="prompt" id="pr"></div><div class="prog" id="pg"></div><div class="sea" id="sea"></div>
+ <p class="hint" style="margin-top:10px">Round <b id="rn">1</b> of 8 · letters and pictures for S, T, U and V</p></div>`;
+ const sea=$('#sea');
+ function round(){const R=rounds[r],d=L[R.k];got=0;$('#rn').textContent=r+1;sea.innerHTML='';
+  $('#pr').innerHTML=R.pic?`<h3 class="bal">Pop the pictures that begin with</h3><span class="tgt" style="--c:${d.c}">/${d.lo}/</span><button class="b" style="--c:${d.c}" id="rep">${SPK} Hear the sound</button>`
+   :`<h3 class="bal">Pop the letter</h3><span class="tgt" style="--c:${d.c}">${R.k} ${d.lo}</span><button class="b" style="--c:${d.c}" id="rep">${SPK} Hear the sound</button>`;
+  $('#pg').innerHTML=Array.from({length:need},()=>'<i></i>').join('');
+  const hear=()=>play('ph_'+d.k);$('#rep').onclick=hear;
+  say(R.pic?'Pop the pictures that begin with this sound.':`Pop the letter ${R.k}. Big ${R.k} and small ${d.lo}.`,()=>{if(cur==='bubbles')hear()});}
+ const letters=KEYS.flatMap(k=>[k,L[k].lo]);
+ function spawn(){const R=rounds[r],hit=Math.random()<.45;const b=document.createElement('button');b.className='bub';
+  let K,html;
+  if(R.pic){const w=hit?pick(L[R.k].words):pick(ALLW.filter(x=>x.k!==R.k)).w;K=ALLW.find(x=>x.w===w).k;b.dataset.w=w;html=`<img src="${img(w)}" alt="${w}" style="width:64%;height:64%;object-fit:contain;pointer-events:none">`}
+  else{const ch=hit?pick([R.k,L[R.k].lo]):pick(letters);K=ch.toUpperCase();html=ch}
+  b.dataset.k=K;const s=R.pic?100+Math.random()*30:70+Math.random()*40;
+  b.style.cssText=`--s:${s}px;--d:${7.5+Math.random()*3}s;--lc:${getComputedStyle(document.documentElement).getPropertyValue('--'+K)};left:${Math.random()*Math.max(10,sea.clientWidth-s)}px`;b.innerHTML=html;
+  b.addEventListener('animationend',ev=>{if(ev.animationName==='rise'||ev.animationName==='burst')b.remove()});sea.append(b)}
+ sea.onpointerdown=e=>{const b=e.target.closest('.bub');if(!b||b.classList.contains('popd')||busy)return;const R=rounds[r];
+  if(b.dataset.k===R.k){b.classList.add('popd');tone(true);play(R.pic?'w_'+b.dataset.w:'ph1_'+L[R.k].k);got++;$('#pg').children[got-1]?.classList.add('d');
+   if(got>=need){busy=true;r++;const last=r>=rounds.length;if(last)clearInterval(timer);
+    addStar(1,false,()=>{if(cur!=='bubbles')return;if(last){sea.innerHTML='';party('Bubble champion!','You popped all the letters and pictures!','V')}else{busy=false;round()}})}}
+  else{b.classList.add('no');tone(false);if(b.dataset.w)setTimeout(()=>play('w_'+b.dataset.w),200);setTimeout(()=>b.classList.remove('no'),400)}};
+ round();spawn();timer=setInterval(spawn,900);cleanup=()=>clearInterval(timer);app.onclick=null;
+};
+
+/* ---------- SOUND HUNT ---------- */
+VIEWS.hunt=()=>{let r=0;const N=8;const targets=sh(ALLW).slice(0,N);
+ const draw=()=>{const t=targets[r],d=L[t.k];
+  const wrong=sh(ALLW.filter(x=>x.k!==t.k)).slice(0,1).map(x=>x.w).concat(sh(OTHER).slice(0,1));
+  const opts=sh([t.w,...wrong]);
+  app.innerHTML=`<div class="card" style="--c:${d.c}">${back('Sound hunt')}<div class="prog">${Array.from({length:N},(_,i)=>`<i class="${i<r?'d':''}"></i>`).join('')}</div>
+  <div class="prompt"><h3 class="bal">Which one begins with</h3><span class="tgt">/${d.lo}/</span><button class="b" id="snd">${SPK} Hear the sound</button></div>
+  <div class="choices">${opts.map(w=>`<button class="pic" data-w="${w}"><img src="${img(w)}" alt="${ONAME[w]||w}"></button>`).join('')}</div></div>`;
+  const hear=()=>play('ph_'+d.k);$('#snd').onclick=hear;setTimeout(()=>{if(cur==='hunt')hear()},350);
+  let locked=false;
+  app.onclick=e=>{const p=e.target.closest('.pic');if(!p||locked)return;const w=p.dataset.w;
+   if(w===t.w){locked=true;p.classList.add('ok');p.insertAdjacentHTML('beforeend',`<span style="--c:${d.c}">${fw(w).replace('<i>','<i style="font-style:normal;color:'+d.c+'">')}</span>`);tone(true);setTimeout(()=>play('fb_'+w),350);setTimeout(()=>addStar(1,false,()=>{if(cur!=='hunt')return;r++;if(r>=N)party('Sound hunter!','You heard all the beginning sounds!',t.k);else draw()}),450)}
+   else{p.classList.add('bad');tone(false);if(ALLW.some(x=>x.w===w))setTimeout(()=>play('w_'+w),250);setTimeout(()=>p.classList.remove('bad'),500)}}};
+ draw();
+};
+
+/* ---------- LETTER DETECTIVE ---------- */
+VIEWS.detective=()=>{let r=0;const N=10;const list=sh(ALLW).slice(0,N);
+ const draw=()=>{const t=list[r];
+  app.innerHTML=`<div class="card">${back('Letter detective')}<div class="prog">${Array.from({length:N},(_,i)=>`<i class="${i<r?'d':''}"></i>`).join('')}</div>
+  <p class="sub" style="font-size:20px">Listen and look. What letter does it begin with?</p>
+  <div class="detpic"><img src="${img(t.w)}" alt="${t.w}"><div><span class="word" id="wd">?${t.w.slice(1)}</span><div class="btns"><button class="b" id="hear">${SPK} Listen</button></div></div></div>
+  <div class="lets">${sh(KEYS).map(k=>`<button class="lb" style="--c:${L[k].c}" data-k="${k}">${k}${L[k].lo}</button>`).join('')}</div></div>`;
+  const hear=()=>play('w_'+t.w);setTimeout(()=>{if(cur==='detective')hear()},300);$('#hear').onclick=hear;let locked=false;
+  app.onclick=e=>{const b=e.target.closest('.lb');if(!b||locked)return;
+   if(b.dataset.k===t.k){locked=true;b.classList.add('ok');$('#wd').innerHTML=`<span style="color:${L[t.k].c}">${t.w[0]}</span>${t.w.slice(1)}`;tone(true);setTimeout(()=>play('fb_'+t.w),350);setTimeout(()=>addStar(1,false,()=>{if(cur!=='detective')return;r++;if(r>=N)party('Top detective!','You found every first letter!',t.k);else draw()}),450)}
+   else{b.classList.add('bad');tone(false);setTimeout(()=>b.classList.remove('bad'),600)}}};
+ draw();
+};
+
+/* ---------- MATCH ---------- */
+VIEWS.match=()=>{
+ const set=KEYS.map(k=>({k,w:pick(L[k].words)}));const right=sh(set);const left=sh(KEYS);let sel=null,done=0;const lines=[];
+ app.innerHTML=`<div class="card">${back('Match it')}<p class="sub" style="font-size:20px">Tap a letter. Then tap the picture that begins with that letter.</p>
+ <div class="match" id="mt"><svg class="ln" id="ln"></svg><div class="mcol">${left.map(k=>`<button class="ml" style="--c:${L[k].c}" data-k="${k}">${k}${L[k].lo}</button>`).join('')}</div><div></div>
+ <div class="mcol">${right.map(x=>`<button class="mp" style="--c:${L[x.k].c}" data-w="${x.w}" data-k="${x.k}"><img src="${img(x.w)}" alt="${x.w}"></button>`).join('')}</div></div>
+ <div class="pager"><span></span><button class="b" id="new">New pictures</button></div></div>`;
+ const mt=$('#mt'),ln=$('#ln');
+ const redraw=()=>{const R=mt.getBoundingClientRect();ln.innerHTML=lines.map(([a,b,c])=>{const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();return `<line x1="${A.right-R.left}" y1="${A.top+A.height/2-R.top}" x2="${B.left-R.left}" y2="${B.top+B.height/2-R.top}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><circle cx="${A.right-R.left}" cy="${A.top+A.height/2-R.top}" r="9" fill="${c}"/><circle cx="${B.left-R.left}" cy="${B.top+B.height/2-R.top}" r="9" fill="${c}"/>`}).join('')};
+ const ro=new ResizeObserver(redraw);ro.observe(mt);cleanup=()=>ro.disconnect();
+ app.onclick=e=>{if(e.target.closest('#new')){go('match');return}
+  const l=e.target.closest('.ml');if(l&&!l.classList.contains('done')){app.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));l.classList.add('sel');sel=l;say(`${l.dataset.k}`);return}
+  const p=e.target.closest('.mp');if(!p||p.classList.contains('done'))return;
+  if(!sel){play('w_'+p.dataset.w);p.animate([{transform:'scale(1.05)'},{transform:'none'}],{duration:300});return}
+  if(sel.dataset.k===p.dataset.k){sel.classList.remove('sel');sel.classList.add('done');p.classList.add('done');lines.push([sel,p,getComputedStyle(document.documentElement).getPropertyValue('--'+p.dataset.k)]);redraw();tone(true);setTimeout(()=>play('fb_'+p.dataset.w),300);const allDone=done+1===4;setTimeout(()=>addStar(1,false,()=>{if(allDone&&cur==='match')party('Perfect match!','Every letter found its picture!')}),400);sel=null;
+   ++done}
+  else{p.classList.add('bad');tone(false);play('w_'+p.dataset.w);p.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:400})}};
+};
+
+/* ---------- CHANT ---------- */
+/* word times (seconds) found by analysing each chant recording */
+const CH={
+ S:{w:['soap','sun','socks','seal'],t:[[5.16,0],[7.26,0],[9.49,0],[11.59,0],[13.72,1],[15.87,1],[18.01,1],[20.26,1],[22.35,2],[24.45,2],[26.59,2],[28.79,2],[30.92,3],[33.05,3],[35.36,3],[37.49,3],
+  [39.39,0],[40.45,1],[41.66,2],[42.62,3],[43.77,0],[44.77,1],[45.78,2],[47.07,3],[47.95,0],[49.08,1],[50.14,2],[51.17,3],[52.27,0],[53.44,1],[54.40,2],[55.71,3],
+  [57.64,0],[59.71,1],[61.98,0],[64.08,1],[66.19,2],[68.35,3],[70.48,2],[72.78,3]]},
+ T:{w:['turtle','tent','teacher','tiger'],t:[[4.94,0],[6.94,0],[8.98,0],[10.97,0],[12.92,1],[14.95,1],[16.98,1],[18.96,1],[21.25,2],[23.23,2],[25.25,2],[27.25,2],[28.94,3],[30.98,3],[32.97,3],[34.96,3],
+  [37.21,0],[37.94,1],[39.21,2],[39.90,3],[41.24,0],[41.93,1],[43.24,2],[43.90,3],[45.22,0],[45.90,1],[47.25,2],[47.92,3],[49.22,0],[49.99,1],[51.19,2],[51.92,3],
+  [53.95,0],[54.92,1],[57.94,0],[58.98,1],[62.24,2],[63.94,3],[66.20,2],[67.94,3]]},
+ U:{w:['umpire','uncle','umbrella','up'],t:[[4.35,0],[6.12,0],[8.18,0],[9.65,0],[11.41,1],[13.20,1],[14.98,1],[16.28,1],[18.67,2],[20.58,2],[22.20,2],[23.91,2],[25.67,3],[27.44,3],[29.24,3],[30.97,3],
+  [36.60,0],[37.52,1],[38.09,2],[39.03,3],[40.14,0],[40.74,1],[41.72,2],[42.50,3],[43.68,0],[44.32,1],[45.23,2],[46.12,3],[47.24,0],[48.18,1],[48.84,2],[49.59,3],
+  [51.40,0],[53.20,1],[54.96,0],[56.75,1],[58.58,2],[60.37,3],[62.19,2],[63.90,3]]},
+ V:{w:['van','vest','vet','violin'],t:[[4.86,0],[7.04,0],[9.45,0],[11.35,0],[13.38,1],[15.62,1],[17.79,1],[19.88,1],[22.01,2],[24.25,2],[26.34,2],[28.46,2],[30.02,3],[32.71,3],[34.40,3],[37.07,3],
+  [39.15,0],[40.20,1],[41.34,2],[42.36,3],[43.53,0],[44.54,1],[45.56,2],[46.65,3],[47.70,0],[48.81,1],[49.89,2],[50.45,3],[52.33,0],[53.22,1],[54.21,2],[55.21,3],
+  [57.36,0],[59.54,1],[61.67,0],[63.87,1],[65.90,2],[67.65,3],[70.29,2],[71.84,3]]}};
+function litAt(ev,now){const LEAD=.55;let i=-1;for(let j=0;j<ev.length;j++){if(ev[j][0]-LEAD<=now)i=j;else break}
+ if(i<0)return -1;const t=ev[i][0],nx=ev[i+1];if(now>t+1.4&&(!nx||nx[0]-t>3.2))return -1;return ev[i][1]}
+VIEWS.chant=k0=>{let k=k0||'S',raf=0;
+ const draw=()=>{const d=L[k],c=CH[k];
+  app.innerHTML=`<div class="card" style="--c:${d.c}">${back('Chant time')}<p class="sub" style="font-size:20px">Listen and chant. Point to the picture when it glows!</p>
+  <div class="chants">${KEYS.map(x=>`<button class="lb" style="--c:${L[x].c};${x===k?'outline:6px solid #ffd000':''}" data-k="${x}">${x}${L[x].lo}</button>`).join('')}</div>
+  <div class="btns"><button class="b" id="go">${PLAY} Play the ${k}${d.lo} chant</button><button class="b ghost" id="st">Stop</button></div>
+  <div class="cpics">${c.w.map(w=>`<div><div class="cp"><img src="${img(w)}" alt="${w}"></div><span>${fw(w).replace('<i>','<i style="font-style:normal;color:'+d.c+'">')}</span></div>`).join('')}</div></div>`;
+  const cps=app.querySelectorAll('.cp');let last=-2;
+  const loop=()=>{const n=player.paused?-1:litAt(c.t,player.currentTime);if(n!==last){cps.forEach((e,j)=>e.classList.toggle('lit',j===n));last=n}raf=requestAnimationFrame(loop)};
+  $('#go').onclick=()=>{play(d.k+'_chant');cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+  $('#st').onclick=()=>{stopAll();cancelAnimationFrame(raf);cps.forEach(e=>e.classList.remove('lit'))};
+  app.onclick=e=>{const b=e.target.closest('[data-k]');if(b){k=b.dataset.k;stopAll();cancelAnimationFrame(raf);draw()}};
+  player.onended=()=>{cancelAnimationFrame(raf);cps.forEach(e=>e.classList.remove('lit'));addStar()};};
+ draw();cleanup=()=>{cancelAnimationFrame(raf);player.onended=null};
+};
+
+/* ---------- STORY ---------- */
+const P=w=>`<img src="${img(w)}" alt="${w}" title="${w}">`;
+const SW=w=>`<span class="sw2">${w}</span>`;
+const PAGES=[
+ [`The ${P('sun')} is ${P('up')}!`],
+ [`${SW('Hi')}! This is my ${P('uncle')}. ${SW('He')} is a ${P('vet')}.`],
+ [`${SW('Do')} ${SW('you')} have a ${P('cat')}?`,`No, I ${SW('don’t')}. What is that?`],
+ [`It is a small ${P('tiger')}!`]];
+VIEWS.story=()=>{let pg=0;
+ const draw=()=>{app.innerHTML=`<div class="card">${back('Story time')}
+  <h3 class="bal" style="font-size:26px">Sight words</h3><div class="sight">${['hi','he','do','you','don’t'].map(w=>`<button class="sw" data-s="${w}">${w}</button>`).join('')}<button class="b" id="sa" style="--c:var(--U)">${SPK} Listen</button></div>
+  <h3 class="bal" style="font-size:26px">Look and listen. Read along. <small style="color:var(--soft)">Page ${pg+1} of 4</small></h3>
+  ${PAGES[pg].map(t=>`<div class="bubble">${t}</div>`).join('')}
+  <div class="pager"><button class="b ghost" id="pv" ${pg?'':'disabled style="opacity:.4"'}>Back</button><button class="b" id="pl" style="--c:var(--T)">${SPK} Read to me</button><button class="b" id="nx">${pg<3?'Next page':'The end!'} ${PLAY}</button></div></div>`;
+  play('story'+(pg+1));
+  app.onclick=e=>{const s=e.target.closest('[data-s]');if(s){say(s.dataset.s==='don’t'?"don't":s.dataset.s);return}
+   const im=e.target.closest('.bubble img');if(im){say(im.alt);return}
+   if(e.target.closest('#sa'))play('sight');
+   if(e.target.closest('#pl'))play('story'+(pg+1));
+   if(e.target.closest('#pv')&&pg>0){pg--;draw()}
+   if(e.target.closest('#nx')){if(pg<3){pg++;draw()}else{addStar(2,true);party('The end!','You read the whole story!','V')}}}};
+ draw();
+};
+
+go('home');
+}
+</script>
+</body>
+</html>
